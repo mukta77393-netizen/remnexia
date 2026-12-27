@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title></title>
+
+<!-- Optional fonts. If they fail to load, the Georgia fallbacks are used. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="mystuff.css">
+</head>
+
+<style>
+@font-face {
+font-family: 'basiic';
+ src: url('https://file.garden/Zztv0a9yEhr5pmEq/basiic.ttf') format("truetype");
+ }
+</style> 
+
+ <div id="musicplayer">
+        
+             <table class="controls">
+            <tr>
+                <td>
+                    <div class="prev-track" onclick="prevTrack()"><img class="ctrlimg" src='https://file.garden/Zztv0a9yEhr5pmEq/back.png'></div>
+                </td>
+                <td>
+                    <div class="playpause-track" onclick="playpauseTrack()" ><img class="ctrlimg" src='https://file.garden/Zztv0a9yEhr5pmEq/play.png'></div>
+                </td>
+                <td>
+                    <div class="next-track" onclick="nextTrack()"><img class="ctrlimg" src='https://file.garden/Zztv0a9yEhr5pmEq/next.png'></div>
+                </td>
+            </tr>
+        </table>
+        
+ <div>
+            <marquee scrollamount="8" class="songtitle"></marquee>
+        </div>
+        <div class="seeking">
+            <div class="current-time">00:00</div>
+ 
+            <input type="range" min="1" max="100" value="0" class="seek_slider" onchange="seekTo()">
+ 
+            <div class="total-duration">0:00</div>
+        </div>
+ <div class="slider_container">
+ 
+      <i class="fa fa-volume-down"></i>
+     <input type="range" min="0" max="100" value="50" class="volume_slider" oninput="setVolume()">
+      <i class="fa fa-volume-up"></i>
+    </div>
+    
+        <audio id="music" src=""></audio> 
+    </div>
+  <!-- player by adilene.net-->  
+    <script>
+        // initiate variables
+        let track_name = document.querySelector(".songtitle");
+ 
+        let playpause_btn = document.querySelector(".playpause-track");
+        let next_btn = document.querySelector(".next-track");
+        let prev_btn = document.querySelector(".prev-track");
+ 
+        let seek_slider = document.querySelector(".seek_slider");
+        let curr_time = document.querySelector(".current-time");
+        let total_duration = document.querySelector(".total-duration");
+ let volume_slider = document.querySelector(".volume_slider");
+        let track_index = 0;
+        let isPlaying = false;
+        let updateTimer;
+        
+        // create new audio element
+        let curr_track = document.getElementById("music");
+        
+        //
+        // DEFINE YOUR SONGS HERE!!!!!
+        // MORE THAN FOUR SONGS CAN BE ADDED!!
+        // JUST ADD ANOTHER BRACKET WITH NAME AND PATH
+        // CATBOX.MOE IS RECOMMENDED FOR UPLOADING MP3 FILES
+         let track_list = [
+          {
+                name:"back on my feet - BOOM BOOM SATELLITES",
+                path:"c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\music\\1214(4).MP3"
+            },
+            
+            {name:"HELLBLAU - GOATBED ",
+                path:"c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\music\\1214(3).MP3"
+              
+            },
+          
+             { name:"Dive for You - BOOM BOOM SATELLITES",
+                path:"c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\music\\1214(2).MP3", 
+               
+            },
+        ];
+        //
+        //
+        //
+        //
+        // the default volume of the song feel free to change
+          vid = document.getElementById("music");
+                              vid.volume = 0.1; 
+                              
+           function setVolume() {
+            // Set the volume according to the
+            // percentage of the volume slider set
+           
+            curr_track.volume = volume_slider.value / 100;
+          }
+          
+                              
+        function loadTrack(track_index) {
+            clearInterval(updateTimer);
+            resetValues();
+ 
+            // load a new track
+            curr_track.src = track_list[track_index].path;
+            curr_track.load();
+            
+            // update details of the track
+            track_name.textContent = "playing " + (track_index + 1) + " of " + track_list.length + ": " + track_list[track_index].name;
+ 
+            // set an interval of 1000 milliseconds for updating the seek slider
+            updateTimer = setInterval(seekUpdate, 1000);
+            
+            // move to the next track if the current one finishes playing 
+            curr_track.addEventListener("ended", nextTrack);
+        }
+ 
+        // reset values
+        function resetValues() {
+            curr_time.textContent = "0:00";
+            total_duration.textContent = "0:00";
+            seek_slider.value = 0;
+        }
+ 
+        // checks if song is playing
+        function playpauseTrack() {
+            if (!isPlaying) playTrack();
+            else pauseTrack();
+        }
+ 
+        // plays track when play button is pressed
+        function playTrack() {
+            curr_track.play();
+            isPlaying = true;
+            
+            // replace icon with the pause icon
+                playpause_btn.innerHTML = "<img class='ctrlimg'  src='https://file.garden/Zztv0a9yEhr5pmEq/pause.png'></img>";
+        }
+ 
+        // pauses track when pause button is pressed
+        function pauseTrack() {
+            curr_track.pause();
+            isPlaying = false;
+            
+            // replace icon with the play icon
+            playpause_btn.innerHTML = "<img class='ctrlimg'  src='https://file.garden/Zztv0a9yEhr5pmEq/play.png'></img>";
+        }
+ 
+ 
+        // moves to the next track
+        function nextTrack() {
+            if (track_index < track_list.length - 1)
+                track_index += 1;
+            else track_index = 0;
+            loadTrack(track_index);
+            playTrack();
+        }
+ 
+        // moves to the previous track
+        function prevTrack() {
+            if (track_index > 0)
+                track_index -= 1;
+            else track_index = track_list.length;
+            loadTrack(track_index);
+            playTrack();
+        }
+ 
+        // seeker slider
+        function seekTo() {
+            seekto = curr_track.duration * (seek_slider.value / 100);
+            curr_track.currentTime = seekto;
+        }
+ 
+        function seekUpdate() {
+            let seekPosition = 0;
+            
+            // check if the current track duration is a legible number
+            if (!isNaN(curr_track.duration)) {
+                seekPosition = curr_track.currentTime * (100 / curr_track.duration);
+                seek_slider.value = seekPosition;
+                
+            // calculate the time left and the total duration
+            let currentMinutes = Math.floor(curr_track.currentTime / 60);
+            let currentSeconds = Math.floor(curr_track.currentTime - currentMinutes * 60);
+            let durationMinutes = Math.floor(curr_track.duration / 60);
+            let durationSeconds = Math.floor(curr_track.duration - durationMinutes * 60);
+                
+            // adding a zero to the single digit time values
+            if (currentSeconds < 10) { currentSeconds = "0" + currentSeconds; }
+            if (durationSeconds < 10) { durationSeconds = "0" + durationSeconds; }
+            if (currentMinutes < 10) { currentMinutes = currentMinutes; }
+            if (durationMinutes < 10) { durationMinutes = durationMinutes; }
+ 
+            curr_time.textContent = currentMinutes + ":" + currentSeconds;
+            total_duration.textContent = durationMinutes + ":" + durationSeconds;
+          }
+        }
+        
+        // load the first track in the tracklist
+        loadTrack(track_index);
+         </script>
+         
+
+<!-- ===== SIDE ARTWORK SLOTS (empty) ===== -->
+<div class="side l"  data-name="art-left"><div class="sidetext draft-deco" aria-hidden="true"><b>my stuff</b></div></div>
+<div class="side rs" data-name="art-right-strip"></div>
+<div class="side r"  data-name="art-right"><div class="sidetext draft-deco" aria-hidden="true"><b>my stuff</b><div class="side r">
+
+  
+<!-- ===== SIDE STICKERS ===== -->
+
+<div class="side l" data-name="art-left">
+  <div class="sidetext draft-deco" aria-hidden="true"><b>my stuff</b></div>
+</div>
+
+<div class="side rs" data-name="art-right-strip"></div>
+
+<div class="side r" data-name="art-right">
+  <div class="sidetext draft-deco" aria-hidden="true"><b>my stuff</b></div>
+</div>
+
+<img class="side-gif" src="bbbbb/UntitledProject13-ezgif.com-video-to-gif-converter.gif"
+style="left:140px; top:100px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject-ezgif.com-video-to-gif-converter.gif"
+style="left:1px; top:100px; width:150px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject9-ezgif.com-video-to-gif-converter.gif"
+style="left:290px; top:15px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject2-ezgif.com-video-to-gif-converter.gif"
+style="left:150px; top:20px; width:150px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject7-ezgif.com-video-to-gif-converter.gif"
+style="left:1px; top:20px; width:150px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject1-ezgif.com-video-to-gif-converter.gif"
+style="left:300px; top:105px; width:147px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject10-ezgif.com-video-to-gif-converter.gif"
+style="left:-8px; top:180px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject15-ezgif.com-video-to-gif-converter.gif"
+style="left:260px; top:610px; width:160px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject42-ezgif.com-video-to-gif-converter.gif"
+style="left:286px; top:186px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject3-ezgif.com-video-to-gif-converter.gif"
+style="left:153px; top:186px; width:145px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject76-ezgif.com-video-to-gif-converter.gif"
+style="left:154px; top:336px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject27-ezgif.com-video-to-gif-converter.gif"
+style="left:300px; top:420px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject18-ezgif.com-video-to-gif-converter.gif"
+style="left:-10px; top:646px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject49-ezgif.com-video-to-gif-converter.gif"
+style="left:145px; top:650px; width:150px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject8-ezgif.com-video-to-gif-converter.gif"
+style="left:320px; top:336px; width:155px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject72-ezgif.com-video-to-gif-converter.gif"
+style="left:155px; top:265px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject67-ezgif.com-video-to-gif-converter.gif"
+style="left:-5px; top:570px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject28-ezgif.com-video-to-gif-converter.gif"
+style="left:4px; top:420px; width:155px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject22-ezgif.com-video-to-gif-converter.gif"
+style="left:5px; top:269px; width:158px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject20-ezgif.com-video-to-gif-converter.gif"
+style="left:150px; top:578px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject12-ezgif.com-video-to-gif-converter.gif"
+style="left:-3px; top:480px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject50-ezgif.com-video-to-gif-converter.gif"
+style="left:150px; top:495px; width:170px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject56-ezgif.com-video-to-gif-converter.gif"
+style="left:317px; top:490px; width:155px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject55-ezgif.com-video-to-gif-converter.gif"
+style="left:317px; top:555px; width:155px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject54-ezgif.com-video-to-gif-converter.gif"
+style="left:355px; top:616px; width:120px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject57-ezgif.com-video-to-gif-converter.gif"
+style="left:315px; top:269px; width:155px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject5-ezgif.com-video-to-gif-converter.gif"
+style="left:4px; top:336px; width:155px;">
+
+<img class="side-gif" src="bbbbb/UntitledProject6-ezgif.com-video-to-gif-converter.gif"
+style="left:156px; top:410px; width:165px;">
+
+<!-- Add more GIFs here -->
+
+         
+  <!-- Add more GIFs here -->
+
+</div></div></div>
+<body>
+
+    <!-- YOUR EXISTING WEBSITE CONTENT -->
+
+    <!-- STICKERS -->
+    <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (2)-Photoroom.png"
+         style="position:absolute; left:360px; top:40px; width:250px; height:auto; z-index:10;">
+
+    <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (3)-Photoroom.png"
+         style="position:absolute; left:390px; top:250px; width:120px; height:auto; z-index:10;">
+
+         <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\thinking-hmm-what-loading-transparent.gif"
+         style="position:absolute; left:260px; top:600px; width:150px; height:auto; z-index:10;">
+
+    <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Re_Zero-Photoroom.png"
+         style="position:absolute; left:390px; top:710px; width:160px; height:auto; z-index:10;">
+
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (7)-Photoroom.png"
+         style="position:absolute; left:310px; top:510px; width:260px; height:auto; z-index:10;">
+
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\CrownScaler_anime_dn_aot_demonslayer_jjk-Photoroom.png"
+         style="position:absolute; left:1050px; top:26px; width:260px; height:auto; z-index:10;">
+
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (13)-Photoroom.png"
+         style="position:absolute; left:1305px; top:26px; width:220px; height:auto; z-index:10;">
+         
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (17)-Photoroom.png"
+         style="position:absolute; left:1050px; top:470px; width:260px; height:auto; z-index:10;">
+         
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (16)-Photoroom.png"
+         style="position:absolute; left:1305px; top:410px; width:260px; height:auto; z-index:10;">
+         
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (2)-Photoroom (1)-Photoroom.png"
+         style="position:absolute; left:1297px; top:540px; width:260px; height:auto; z-index:10;">
+         
+            <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (7)-Photoroom.png"
+         style="position:absolute; left:310px; top:510px; width:260px; height:auto; z-index:10;">
+
+         <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\ʙᴀɴɴᴇʀs-Photoroom.png"
+         style="position:absolute; left:1050px; top:740px; width:480px; height:auto; z-index:10;">
+         
+          <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Rezero Rem GIF.gif"
+         style="position:absolute; left:-3px; top:720px; width:200px; height:auto; z-index:10;">
+         
+          <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Cartoon Network Bear Sticker by The_Oluk - Find & Share on GIPHY.gif"
+         style="position:absolute; left:130px; top:710px; width:130px; height:auto; z-index:10;">
+         
+          <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\ꪆৎ edward elric lookup-Photoroom.png"
+         style="position:absolute; left:310px; top:660px; width:260px; height:auto; z-index:10;">
+         
+          <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\star vs GIF.gif"
+         style="position:absolute; left:210px; top:730px; width:220px; height:auto; z-index:1;">
+         
+
+</body>
+
+<main class="stage">
+  <!-- ONE scroller: everything inside .page (header, top stickers, content) scrolls together -->
+  <div class="scroll" id="scroll" tabindex="0" aria-label="My Stuff content">
+   <div class="page">
+   <!-- SCROLLING STICKERS -->
+<img class="page-sticker"
+     src="stickers/one-piece-pixel-pixel-art-fanmade-fanart-transparent.gif"
+     alt="">
+
+<img class="page-sticker"
+     src="stickers/hu-tao-speechless-transparent.gif"
+     alt="">
+    <img class="sticker-1" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\sailor-moon-usagi-tsukino-magical-girl-anime-video-game-transparent.gif" alt="">
+<img class="sticker-2" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (9)-Photoroom.png" alt="">
+<img class="sticker-3" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (8)-Photoroom.png" alt="">
+<img class="sticker-4" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (4)-Photoroom.png" alt="">
+<img class="sticker-5" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (3)-Photoroom.png" alt="">
+<img class="sticker-6" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (7)-Photoroom.png" alt="">
+<img class="sticker-7" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\miaaaaaau-Photoroom.png" alt="">
+<img class="sticker-8" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\Tv-Show-Dance-GIF-transparent.gif" alt="">
+<img class="sticker-9" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (12)-Photoroom.png" alt="">
+<img class="sticker-10" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\музыка.gif" alt="">
+<img class="sticker-11" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\azumanga-daioh-cat.gif" alt="">
+<img class="sticker-12" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\output-onlinegiftools (1).gif" alt="">
+<img class="sticker-13" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\御慶事日和’26｜青木酒造（茨城・古河）3月14・21・28日（土）-Photoroom.png" alt="">
+<img class="sticker-14" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (2)-Photoroom.png" alt="">
+<img class="sticker-15" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (10)-Photoroom.png" alt="">
+<img class="sticker-16" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (6)-Photoroom.png" alt="">
+<img class="sticker-17" src="c:\Users\Lenovo\Downloads\neocities-site (1)\texture\download (5)-Photoroom.png" alt="">
+<img class="sticker-18" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\hihi-anime-cat-transparent (1).gif" alt="">
+<img class="sticker-19" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\ꪆৎ gintoki sakata nendoroid-Photoroom.png" alt="">
+<img class="sticker-20" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\hamster-hamtaro.gif" alt="">
+<img class="sticker-21" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Summer instagram highlight covers-Photoroom.png" alt="">
+<img class="sticker-22" src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Happy Dance Sticker.gif" alt="">
+
+
+  <!-- drawn decoration (removable, see .draft-deco in the CSS) -->
+  <span class="orn tl draft-deco" aria-hidden="true">&#10086;</span>
+  <span class="orn tr draft-deco" aria-hidden="true">&#10086;</span>
+  <span class="orn top draft-deco" aria-hidden="true">&#10022;&#10022;&#10022;</span>
+
+  <!-- ===== STICKER SLOTS THAT SCROLL WITH THE PAGE (all empty) =====
+       --l left, --t top, --w width, --h height: all in u (1u = 1px on the reference)
+       --z is the layer: 1 = under the title, 6 = above everything -->
+  <div class="slot" data-name="filigree-top-left"   style="--l:12;  --t:18;  --w:215; --h:152; --z:1"></div>
+  <div class="slot" data-name="music-spiral"        style="--l:42;  --t:90;  --w:140; --h:145; --z:1"></div>
+  <div class="slot" data-name="treble-clef"         style="--l:69;  --t:-3;  --w:70;  --h:255; --z:2"><span class="clef draft-deco" aria-hidden="true">&#119070;</span></div>
+  <div class="slot" data-name="flourish-top-center" style="--l:159; --t:-8;  --w:260; --h:38;  --z:6"></div>
+  <div class="slot" data-name="filigree-top-right"  style="--l:434; --t:12;  --w:120; --h:95;  --z:6"></div>
+
+  <!-- HEADER: title only, no nav buttons -->
+  <header class="head">
+    <h1 class="title">MY STUFF</h1>
+    <div class="sub">  a little archive</div>
+    <div class="ticker" aria-hidden="true">
+      <span>anime, manga &amp; ✦ mentally living in fictional worlds✦</span>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div class="inner">
+
+      <p class="lead">my anime corner ✦<br><span style="font-family:var(--serif);font-size:.62em;font-weight:400;font-style:italic;color:#16322a;text-shadow:none;">favourite worlds, unforgettable characters &amp; stories worth keeping.</span></p>
+
+      <h2>anime</h2>
+      <h2>my fav animes of all time</h2>
+<ol class="title-list">
+  <li>Re:zeo</li>
+  <li>steins gate</li>
+  <li>Girls&#x27; Last Tour</li>
+  <li>Sword Art Online</li>
+ <li>Yo kai watch</li>
+  <li>The Case Study of Vanitas</li>
+  <li>Dorohedoro</li>
+  <li>Toilet-bound Hanako-kun</li>
+  <li>Attack on Titan</li>
+  
+</ol>
+
+<h2>anime</h2>
+<ol class="title-list">
+  <li>A Whisper away</li>
+<li>Alya Sometimes Hides Her Feelings in Russian</li>
+<li>As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World</li>
+<li>Assassination Classroom</li>
+<li>Azumanga Daioh</li>
+<li>Beyblade</li>
+<li>Black Clover</li>
+<li>Bleach</li>
+<li>Blue Lock</li>
+<li>Cells at Work</li>
+<li>Chainsaw man</li>
+<li>Chimpui</li>
+<li>Cinderalla Chef</li>
+<li>Classroom of the elite</li>
+<li>Clevates</li>
+<li>Code Geass</li>
+<li>Dandadan</li>
+<li>Dark Gathering</li>
+<li>Darling to the Franxx</li>
+<li>Death note</li>
+<li>Dective Conan</li>
+<li>Demon slayer</li>
+<li>Devilman Crybaby</li>
+<li>Doraemon</li>
+<li>Dragon Ball</li>
+ <li>Dr. Stone</li>
+<li>Evangelion</li>
+<li>Even Given the Worthless &quot;Appraiser&quot; Class, I'm Actually the Strongest</li>
+<li>Fairy Tail</li>
+<li>Fool Night</li>
+<li>Frieren</li>
+<li>Fullmetal Alchemist</li>
+<li>Gachiakuta</li>
+<li>Gantz</li>
+<li>Gintama</li>
+<li>Grave of the fire files</li>
+<li>Hana kimi</li>
+<li>Hell Girl</li>
+<li>Hunter X Hunter</li>
+<li>I Parry Everything: What Do You Mean I'm the Strongest? I'm Not Even an Adventurer Yet!</li>
+<li>I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability</li>
+<li>I'm Standing on a Million Lives</li>
+<li>Jojo siwa the bizzar adventure</li>
+<li>Junji ito</li>
+<li>Kaiju no.8</li>
+<li>KamiKatsu: Working for God in a Godless World</li>
+<li>Land of the Lustrous</li>
+<li>Liar Game</li>
+<li>Lunchy man</li>
+<li>Mashle</li>
+<li>Mighty Cat Masked Niyander</li>
+<li>Mobile Suit Gundam GQuuuuuuX</li>
+<li>Mobile Suit Gundam: The Witch from Mercury</li>
+<li>Mononoke</li>
+<li>Mononoke The Movie</li>
+<li>Mushoku Tensei</li>
+<li>My Dress up Darling</li>
+<li>My Happy Marriage</li>
+<li>My Hero Academia</li>
+<li>My Hero Academia: Vigilantes</li>
+<li>My neighbor Totoro</li>
+<li>My Unique Skill Makes Me OP Even at Level 1</li>
+<li>Naruto</li>
+<li>New saga</li>
+<li>Ninja Hattori</li>
+<li>Nippon Sangoku</li>
+<li>One Punch Man</li>
+<li>Oshi no ko</li>
+<li>Overload</li>
+<li>Paprika</li>
+<li>Perfect Blue</li>
+<li>Perman</li>
+<li>Petema inverted</li>
+<li>Pokemon</li>
+<li>Pompoko</li>
+<li>Ponyo</li>
+<li>Ragna Crimson</li>
+<li>Ranking of Kings</li>
+<li>Ranma 1/2</li>
+<li>Re:Monster</li>
+<li>Reborn as a Vending Machine, I Now Wander the Dungeon</li>
+<li>Reborn to Master the Blade</li>
+<li>Reign of the Seven Spellblades (Nanatsu</li>
+<li>Rent a Girlfriend</li>
+<li>Robotics;Notes</li>
+<li>Sakamoto Days</li>
+<li>Scum of the Brave</li>
+<li>Serial Experiments Lain</li>
+<li>Shangri-La Frontier</li>
+<li>Shinchan</li>
+<li>Silent voice</li>
+<li>Skeleton Knight in Another World</li>
+<li>Smoking Behind the Supermarket with You</li>
+<li>Snowball Earth</li>
+<li>Solo leveling</li>
+<li>Spritied away</li>
+<li>SPY X Family</li>
+<li>Summertime Render</li>
+<li>Suzume</li>
+<li>Tapoki original sin</li>
+ <li>Tatsuki Fujimoto 17-26</li>
+ <li>Tears to Tiara</li>
+<li>Terror in Resonance</li>
+<li>That Time I Got Reincarnated as a Slime</li>
+<li>The Apothecary Diaries</li>
+<li>The cat return</li>
+<li>The Detective Is Already Dead</li>
+<li>The Disastrous Life of Saiki K.</li>
+<li>The Drops of God</li>
+<li>The Girl Who Leapt Through Time</li>
+<li>The GOrilla God's Go to Girl</li>
+<li>The Maid I Hired Recently Is Mysterious</li>
+<li>The promise Netherland</li>
+<li>The Rising of the Shield Hero</li>
+<li>The Summer Hikaru died</li>
+<li>The Weakest Tamer Began a Journey to Pick up Trash</li>
+<li>The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat</li>
+<li>The Wrong Way to Use Healing Magic</li>
+<li>Tojima Wants to Be a Kamen Rider</li>
+<li>Tokyo ravens</li>
+<li>Tokyo Revengers</li>
+<li>Tower of God</li>
+<li>T・P BON</li>
+<li>Weathering with you</li>
+<li>Welcome to Demon School!</li>
+<li>Whisper of the heart</li>
+<li>Wind Breaker</li>
+<li>Witch Hat Atelier</li>
+<li>Wolf Children</li>
+<li>Yaiba</li>
+<li>Your Name</li>
+<li>Yowayowa Sensei</li>
+<li>Zenshu</li>
+<li>Zom 100: Bucket List of the Dead</li>
+</ol>
+
+      <h2>right now</h2>
+      <div class="cols">
+        <section class="box">
+          <h3>currently into</h3>
+          <ul>
+            <li>games &amp; soundtracks</li>
+            <li>vintage web design</li>
+            <li>collecting pretty pictures</li>
+            <li>late-night playlists</li>
+          </ul>
+        </section>
+        <section class="box">
+          <h3>on my list</h3>
+          <ul>
+            <li>finish the next project</li>
+            <li>add more to the website</li>
+           
+          </ul>
+        </section>
+      </div>
+
+      <div class="foot">
+        <div class="links">
+          <a href="index.html">&laquo; back home</a>
+          <a href="about.html">about</a>
+          <a href="blog.html">blog</a>
+          <a href="shrines.html">photos</a>
+          <a href="#scroll" id="top">back to top</a>
+        </div>
+        <p style="margin-top:12px">&#10022; thanks for visiting &#10022;</p>
+      </div>
+
+    </div>
+  </div><!-- /panel -->
+
+   </div><!-- /page -->
+  </div><!-- /scroll -->
+
+  <!-- ===== STICKERS THAT STAY FIXED AT THE BOTTOM OF THE FRAME (all empty) ===== -->
+  <div class="overlay">
+  <span class="orn bl draft-deco" aria-hidden="true">&#10087;</span>
+  <span class="orn br draft-deco" aria-hidden="true">&#10087;</span>
+  <div class="slot bot" data-name="filigree-bottom-left" style="--l:32; --b:30; --w:115; --h:82; --z:6"></div>
+  <div class="slot bot" data-name="ornament-bottom-right" style="--l:457; --b:-10; --w:205; --h:252; --z:7"></div>
+  <div class="slot bot" data-name="border-bottom-left"   style="--l:4;   --b:0; --w:123; --h:32; --z:6"></div>
+  <div class="slot bot" data-name="border-bottom-center" style="--l:202; --b:0; --w:175; --h:32; --z:6"></div>
+  <div class="slot bot" data-name="border-bottom-right"  style="--l:462; --b:0; --w:115; --h:32; --z:6"></div>
+  </div>
+</main>
+
+<script>
+/* Tiny one-time setup. No scroll handlers, no DOM rebuilding. */
+(function () {
+  if (/[?&]slots/.test(location.search)) document.documentElement.classList.add('show-slots');
+  var box = document.getElementById('scroll');
+  var top = document.getElementById('top');
+  if (top) top.addEventListener('click', function (e) {
+    e.preventDefault();
+    box.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  box.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>
+
+<body class="mystuff"></body>

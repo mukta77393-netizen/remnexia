@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my music player</title>
+<style>
+@font-face {
+  font-family: 'basiic';
+  src: url('https://file.garden/Zztv0a9yEhr5pmEq/basiic.ttf') format('truetype');
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 76px 18px 30px;
+  color: #172b45;
+  background: #eaf3ff;
+  background-image: radial-gradient(#a9cfff 1px, transparent 1.4px);
+  background-size: 5px 5px;
+  font-family: Georgia, serif;
+}
+#musicplayer {
+  font-family: 'basiic', sans-serif;
+  font-weight: bold;
+  min-height: 48px;
+  width: 100%;
+  left: 0;
+  top: 0;
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: linear-gradient(180deg,#77BBFF 0%, #f0f5ff 45%, #3885d2 47%, #59a3ec 60%, #77BBFF 100%);
+  border: ridge 2px #77BBFF;
+  outline: solid 2px black;
+  box-shadow: inset 10px 0 6px -10px #3885d2, inset -13px 0 6px -10px #3885d2, inset 0 13px 6px -10px #ffffff, inset 0 -13px 6px -10px #3885d2;
+}
+.controls { font-size: 12px; text-align: center; width: 100px; min-width: 100px; height: 24px; }
+.controls td { padding: 2px; }
+.ctrlimg { height: 16px; width: 16px; }
+.ctrlimg:hover { cursor: pointer; }
+.songtitle {
+  display: block; min-width: 110px; width: 100%; overflow: hidden;
+  padding: 2px; margin: 0 5px; font-family: 'basiic', sans-serif;
+  font-size: 13px; color: black; letter-spacing: 1px;
+  background: white; border: gray inset 1px; border-radius: 6px;
+  box-shadow: inset 13px 0 6px -10px rgb(66 66 66 / 20%), inset -13px 0 6px -10px rgb(66 66 66 / 56%), inset 0 13px 6px -10px #fff, inset 0 -13px 6px -10px rgb(66 66 66 / 38%);
+}
+.seeking { width: 42%; min-width: 150px; background: transparent; display: flex; align-items: center; justify-content: space-evenly; gap: 5px; padding: 4px; color: #102b4d; font: 11px Arial, sans-serif; }
+.current-time, .total-duration { white-space: nowrap; text-shadow: 1px 1px 2px white; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 35px; background: transparent; }
+input[type=range]:focus { outline: none; }
+input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; border-radius: 6px; background: black; border: 1px white solid; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 30px; width: 20px; background-image: url('https://file.garden/Zztv0a9yEhr5pmEq/tumblr_40786d3985453eb5412348aad980ac51_3a9a1088_1280%20(1).gif'); background-size: 25px; background-position: center; background-repeat: no-repeat; margin-top: -12px; }
+.slider_container { width: 13%; min-width: 75px; display: flex; justify-content: center; align-items: center; gap: 4px; color: #102b4d; }
+.volume_slider { max-width: 90px; }
+input[type=range].volume_slider::-webkit-slider-runnable-track { background: white; }
+input[type=range].volume_slider::-webkit-slider-thumb { background-image: url('https://file.garden/Zztv0a9yEhr5pmEq/798d7d72_original.png'); background-size: 20px; height: 20px; width: 20px; margin-top: -8px; }
+.page-card { max-width: 650px; margin: 55px auto 0; padding: 28px 22px; text-align: center; color: #222; background: #f0f5ff; border: 3px ridge #77BBFF; outline: 2px solid #000; box-shadow: 8px 8px 0 #000; }
+h1 { margin: 0 0 12px; font-family: 'basiic', Georgia, serif; font-size: clamp(25px, 5vw, 38px); font-weight: normal; }
+.page-card p { line-height: 1.6; }
+a { color: #174b83; text-decoration: underline dotted; }
+a:hover { background: #d7eaff; }
+@media (max-width: 650px) {
+  #musicplayer { flex-wrap: wrap; justify-content: center; gap: 3px 6px; padding: 5px; }
+  .controls { width: 85px; min-width: 85px; }
+  .songtitle { width: calc(100% - 100px); }
+  .seeking { order: 3; width: 65%; min-width: 170px; }
+  .slider_container { order: 4; width: 25%; }
+  body { padding-top: 95px; }
+}
+</style>
+</head>
+<body>
+<div id="musicplayer">
+  <table class="controls"><tr>
+    <td><div class="prev-track" onclick="prevTrack()"><img class="ctrlimg" src="https://file.garden/Zztv0a9yEhr5pmEq/back.png" alt="previous"></div></td>
+    <td><div class="playpause-track" onclick="playpauseTrack()"><img class="ctrlimg" src="https://file.garden/Zztv0a9yEhr5pmEq/play.png" alt="play"></div></td>
+    <td><div class="next-track" onclick="nextTrack()"><img class="ctrlimg" src="https://file.garden/Zztv0a9yEhr5pmEq/next.png" alt="next"></div></td>
+  </tr></table>
+  <marquee scrollamount="5" class="songtitle">loading playlist...</marquee>
+  <div class="seeking">
+    <div class="current-time">00:00</div>
+    <input type="range" min="0" max="100" value="0" class="seek_slider" aria-label="seek through song" onchange="seekTo()">
+    <div class="total-duration">0:00</div>
+  </div>
+  <div class="slider_container">
+    <span aria-hidden="true">−</span>
+    <input type="range" min="0" max="20" value="10" class="volume_slider" aria-label="volume" onchange="setVolume()">
+    <span aria-hidden="true">+</span>
+  </div>
+  <audio id="music" src=""></audio>
+</div>
+
+<main class="page-card">
+  <h1>my music corner</h1>
+  <p>a little playlist for listening while you explore.</p>
+  <p><a href="mystuff.html">&laquo; back to my stuff</a></p>
+</main>
+
+<script>
+const track_name = document.querySelector('.songtitle');
+const playpause_btn = document.querySelector('.playpause-track');
+const seek_slider = document.querySelector('.seek_slider');
+const curr_time = document.querySelector('.current-time');
+const total_duration = document.querySelector('.total-duration');
+const volume_slider = document.querySelector('.volume_slider');
+const curr_track = document.getElementById('music');
+let track_index = 0;
+let isPlaying = false;
+let updateTimer;
+
+const track_list = [
+  { name: 'back on my feet - BOOM BOOM SATELLITES', path: 'https://file.garden/Zztv0a9yEhr5pmEq/Back%20on%20My%20Feet%20(2017)%200.mp3' },
+  { name: 'HELLBLAU - GOATBED', path: 'https://file.garden/Zztv0a9yEhr5pmEq/HELLBLAU.mp3' },
+  { name: 'Dive for You - BOOM BOOM SATELLITES', path: 'https://file.garden/Zztv0a9yEhr5pmEq/Dive%20for%20You%204.mp3' }
+];
+
+function setVolume() { curr_track.volume = Number(volume_slider.value) / 100; }
+function resetValues() { curr_time.textContent = '0:00'; total_duration.textContent = '0:00'; seek_slider.value = 0; }
+function loadTrack(index) {
+  clearInterval(updateTimer);
+  resetValues();
+  curr_track.src = track_list[index].path;
+  curr_track.load();
+  track_name.textContent = 'playing ' + (index + 1) + ' of ' + track_list.length + ': ' + track_list[index].name;
+  updateTimer = setInterval(seekUpdate, 1000);
+  curr_track.onended = nextTrack;
+}
+function playpauseTrack() { if (isPlaying) pauseTrack(); else playTrack(); }
+function playTrack() {
+  curr_track.play().then(() => {
+    isPlaying = true;
+    playpause_btn.innerHTML = "<img class='ctrlimg' src='https://file.garden/Zztv0a9yEhr5pmEq/pause.png' alt='pause'>";
+  }).catch(() => { isPlaying = false; });
+}
+function pauseTrack() {
+  curr_track.pause(); isPlaying = false;
+  playpause_btn.innerHTML = "<img class='ctrlimg' src='https://file.garden/Zztv0a9yEhr5pmEq/play.png' alt='play'>";
+}
+function nextTrack() { track_index = (track_index + 1) % track_list.length; loadTrack(track_index); playTrack(); }
+function prevTrack() { track_index = (track_index - 1 + track_list.length) % track_list.length; loadTrack(track_index); playTrack(); }
+function seekTo() { if (Number.isFinite(curr_track.duration)) curr_track.currentTime = curr_track.duration * (Number(seek_slider.value) / 100); }
+function seekUpdate() {
+  if (!Number.isFinite(curr_track.duration) || curr_track.duration <= 0) return;
+  seek_slider.value = curr_track.currentTime * 100 / curr_track.duration;
+  const fmt = value => { const m = Math.floor(value / 60); const s = Math.floor(value % 60); return m + ':' + String(s).padStart(2, '0'); };
+  curr_time.textContent = fmt(curr_track.currentTime);
+  total_duration.textContent = fmt(curr_track.duration);
+}
+
+curr_track.volume = 0.1;
+loadTrack(track_index);
+</script>
+</body>
+</html>

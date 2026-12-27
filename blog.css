@@ -1,0 +1,212 @@
+/* ============ blog.css : BLOG page only (design size 1595 x 1233, measured from the reference) ============ */
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pixelify+Sans:wght@500&display=swap');
+/* BLOG BACKGROUND - only this page. To use your own picture put it at images/blog-bg.png (it shows on top of the checkerboard). */
+/* ===== BLOG BACKGROUND ===== */
+html.blogpage {
+    background: #000;
+    height: 100%;
+}
+
+html.blogpage body.blog {
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    color: #000;
+    font-family: Comfortaa, "Trebuchet MS", sans-serif;
+
+    background-image: url(texture/CrownScaler_1222_4.png);
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 100px 100px;
+    background-attachment: fixed;
+}
+#stage{position:absolute;left:0;top:44px;width:1620px;height:1110px;transform-origin:0 0}
+
+.book {
+    display: none;
+}
+/* ===== DIARY IMAGE BACKGROUND ===== */
+
+
+
+.portrait{position:absolute;left:155px;top:165px;width:310px;height:320px;padding:10px;background:#fff;border:3px solid #999;box-shadow:4px 4px 8px #0008}
+.portrait img{width:100%;height:100%}
+.bnav{position:absolute;left:489px;top:168px;width:180px;font-family:"Pixelify Sans",monospace}
+.bnav a{display:table;margin-bottom:6px;padding:4px 7px;background:#255368;color:#fff;font-size:22px}
+.bnav a:hover{background:#9bc4f0;color:#000;transform:translateX(5px)}
+.bnav .user{display:block;margin:10px 0 12px;font:13px Comfortaa}
+.bnav .warn{width:123px;height:70px;border:3px double #fff;outline:2px solid #000}
+.bar{position:absolute;height:32px;padding:3px 8px;font:19px "Pixelify Sans";background:linear-gradient(#e8f2ff,#ff76ed 55%,#ff22f4);border:3px solid #43002e;border-radius:4px}
+.tabs{display:flex;gap:4px;padding:3px}
+.tabs button{background:#000;color:#fff;border:2px solid #fff;font:19px "Pixelify Sans";padding:0 10px;cursor:pointer}
+.tabs button.on,.tabs button:hover{background:#9bc4f0;color:#000}
+.lastfm{position:absolute;left:165px;top:568px;width:488px;height:390px;padding:12px 18px;background:#a3cece;color:#fff;border-radius:16px;text-decoration:none;font-family:Arial,sans-serif;outline:6px solid #fff;box-shadow:0 0 0 7px #888}
+.lastfm h4{margin:0 0 6px;font:700 20px Arial}.lastfm .lf{color:#444;font-weight:400}
+.lastfm ul{list-style:none;margin:0;padding:0}.lastfm li{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #fbff00}
+.lastfm li b{display:block;font-size:17px}.lastfm li i{font-size:14px;color:#999;font-style:normal}.lastfm li em{font-size:13px;color:#888;font-style:normal}
+/* ===== SPINE (middle of the diary). Change style/colours in blog.js -> SPINE ===== */
+.spine{--sp-bar:#000;--sp-pad:#555;--sp-lace:#fff;position:absolute;left:753px;top:112px;width:90px;height:940px;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:86px;gap:0}
+.spine::before{content:"";position:absolute;left:3px;right:3px;top:0;bottom:0;background:var(--sp-bar);border-left:3px solid #ddd;border-right:3px solid #ffffff;z-index:-1}
+.spine i{display:block;position:relative;width:80px;height:36px;margin-bottom:17px;flex:none}
+/* 1) laced: dark stitched pads with white criss-cross laces between them (like the reference) */
+.spine[data-style="laced"] i{border:3px dotted #fff;border-radius:50%;background:radial-gradient(circle at 35% 30%,#999,var(--sp-pad) 55%,#ff0000);box-shadow:0 0 0 2px #000,2px 3px 3px #0008}
+.spine[data-style="laced"] i::after{content:"";position:absolute;left:12px;right:12px;top:34px;height:20px;background:linear-gradient(to top right,transparent 46%,var(--sp-lace) 47% 53%,transparent 54%),linear-gradient(to top left,transparent 46%,var(--sp-lace) 47% 53%,transparent 54%);opacity:.9}
+.spine[data-style="laced"] i:last-child::after{display:none}
+/* 2) rings: silver spiral binding */
+.spine[data-style="rings"] i{border:3px solid var(--sp-lace);border-radius:50%;background:radial-gradient(#777,var(--sp-pad));box-shadow:0 0 0 1px #000}
+/* 3) stitch: thin cross-stitch down the middle */
+.spine[data-style="stitch"] i{width:40px;height:14px;margin-bottom:26px;background:linear-gradient(to top right,transparent 43%,var(--sp-lace) 44% 56%,transparent 57%),linear-gradient(to top left,transparent 43%,var(--sp-lace) 44% 56%,transparent 57%)}
+/* 4) ribbon: wavy ribbon, no pads */
+.spine[data-style="ribbon"]{background:none}
+.spine[data-style="ribbon"] i{width:60px;height:60px;margin-bottom:0;border-radius:0;background:repeating-radial-gradient(circle at 50% 100%,var(--sp-pad) 0 8px,var(--sp-lace) 8px 10px);clip-path:none}
+/* 5) plain: just the black bar */
+.spine[data-style="plain"] i{display:none}
+/* 6) custom: your own picture for every pad (set padImage in blog.js) */
+.spine[data-style="image"] i{background:var(--sp-img) center/contain no-repeat}
+.diary{
+    position:absolute;
+    left:852px;
+    top:218px;
+    width:658px;
+    height:767px;
+    padding:12px;
+    background:url("stickers/NewJeans (뉴진스) - Supernatural _1st Japan Debut Single_ ″NJ X MURAKAMI ⟨Cross Bag Ver_ - HANNI⟩_.jpg") center / cover no-repeat;
+    border:3px dashed #000000;
+    outline:2px solid #151062;
+}
+
+.entries{
+    height:100%;
+    overflow-y:auto;
+    scroll-behavior:smooth;
+    background:#5567a2;
+    padding:12px 16px;
+    color:#000000;
+    font-size:18px;
+    line-height:1.2;
+}
+.entries::-webkit-scrollbar{width:14px}.entries::-webkit-scrollbar-track{background:#111}.entries::-webkit-scrollbar-thumb{background:#aaa;border:1px solid #fff}
+.entries{scrollbar-color:#aaa #111}
+.entries article{margin-bottom:34px}.entries h3{margin:0 0 10px;font:700 24px "Pixelify Sans";background:#fff;color:#999;margin:-12px -16px 10px;padding:8px 12px}
+.entries h3 span{color:#000;font-size:34px;margin-right:8px}
+.entries .txt img{max-width:100%;margin:8px 0;border:3px solid #fff}
+.bubble{position:absolute;left:55px;top:88px;width:228px;padding:8px 10px;background:#fff;border:3px solid #222;border-radius:16px;font:17px Arial;line-height:1.1;z-index:20;text-align:center}
+.bubble b{display:block;margin:4px auto 0;width:140px;background:#000;color:#fff;font-size:12px;border-radius:8px}
+.fx{position:absolute;z-index:20;pointer-events:none}
+.fxtxt{position:absolute;z-index:21;width:100px;margin:0;font:11px/1.1 Arial;color:#111;pointer-events:none}
+
+html.blogpage {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+html.blogpage body.blog {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+}
+
+#stage {
+    position: relative;
+    margin-top: 44px;
+}
+/* REMOVE MIDDLE DIARY BINDING */
+.spine {
+    display: none !important;
+}
+
+#musicplayer{ 
+  font-family: 'basiic';
+  font-weight:bold;
+  height:30px;
+  width:100%;
+  left:0;
+  top:0;
+  position:fixed;
+  margin-bottom:20px;  
+  display:flex;
+    background: linear-gradient(180deg,black 0%, lightgray 45%, black 47%, black 60%, gray 100%);  
+  border:ridge 2px gray;/* border around player */
+  outline: solid 2px black;  
+  box-shadow: inset 13px 0px 6px -10px rgb(66 66 66 / 20%), inset -13px 0px 6px -10px rgb(66 66 66 / 56%), inset 0px 13px 6px -10px #ffffff, inset 0px -13px 6px -10px rgb(66 66 66 / 38%);
+    }
+ 
+    .songtitle{ 
+    display:block;
+    padding:2px; /* padding around song title */
+    font-family: 'pixel';
+    margin-top:4px;
+    margin-right: 5px; 
+    font-size:15px;
+    color:black;
+    letter-spacing: 1px; 
+
+    background: white;/* background of song title */
+    border: gray inset 1px;
+       border-radius:6px;
+       box-shadow: inset 13px 0px 6px -10px rgb(66 66 66 / 20%), inset -13px 0px 6px -10px rgb(66 66 66 / 56%), inset 0px 13px 6px -10px #ffffff, inset 0px -13px 6px -10px rgb(66 66 66 / 38%);
+    }
+ 
+    .controls{
+      font-size:12px; /* size of controls */
+      text-align:center;
+      width:100px;
+      height:20px;
+      text-decortation:none;
+      filter: drop-shadow(2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 -2px 0 white)  drop-shadow(-0.5px 0.5px 0 black) drop-shadow(0 0.5px 0 black) drop-shadow(0 0.5px 0 black) drop-shadow(0 0.5px 0.5px black) drop-shadow(0 0.5px black) drop-shadow(0.5px 0.5px 0 black) drop-shadow(0.5px 0.5px 0 black);
+    }
+ 
+    .controls td{
+       padding-top:5px; /* padding around controls */
+    }
+ 
+    .seeking{
+      width:75%;
+      background: transparent;/* background color of seeking bar */
+      display:flex;
+      justify-content: space-evenly;
+      padding:7px; /* padding around seeking bar */
+       
+    }
+ 
+    .current-time{  
+      padding-right:5px;
+      margin-right: 3px; 
+     filter: drop-shadow(2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 -2px 0 white)  drop-shadow(-0.5px 0.5px 0 black) drop-shadow(0 0.5px 0 black) drop-shadow(0 0.5px 0 black) drop-shadow(0 0.5px 0.5px black) drop-shadow(0 0.5px black) drop-shadow(0.5px 0.5px 0 black) drop-shadow(0.5px 0.5px 0 black);
+       
+    }
+ 
+    .total-duration{
+      padding-left:5px;
+      filter: drop-shadow(2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 -2px 0 white)  drop-shadow(-0.5px 0.5px 0 black) drop-shadow(0 0.5px 0 black) drop-shadow(0 0.5px 0 black) drop-shadow(0 0.5px 0.5px black) drop-shadow(0 0.5px black) drop-shadow(0.5px 0.5px 0 black) drop-shadow(0.5px 0.5px 0 black);
+    }
+  .ctrlimg {
+   height:16px;
+   width:16px;
+   }
+    .ctrlimg:hover{
+        cursor:help;
+    }
+    
+    input[type=range] {
+        -webkit-appearance: none;
+        width: 100%;
+      background: transparent;
+    }
+    
+    input[type=range]:focus {
+        outline: none;
+    }
+    
+body.blog,
+body.blog * {
+    cursor: url("stickers/crownscaler-download-32-photoroom.cur") 0 0, auto !important;
+}
+body.blog a,
+body.blog button {
+    cursor: url("stickers/cursor-photoroom.cur") 0 0, pointer !important;
+}
+    
+

@@ -1,0 +1,552 @@
+/* ============ about.css : ABOUT page only (positions measured from your video; design width 920) ============ */
+body.about {
+    background-image: url("texture/Golden Starry Night Tapestry.png");
+    background-repeat: repeat;
+    background-attachment: fixed;
+    background-size: 250px;
+}
+#wrap {
+    min-height: 100vh;
+    height: auto;
+}
+.ab-title{position:absolute;left:-80px;top:-72px;z-index:8;font:700 112px "UnifrakturCook","Old English Text MT",serif;line-height:1;letter-spacing:-4px;color:#000;
+ -webkit-text-stroke:3px #000000;paint-order:stroke fill;text-shadow:0 0 2px #000;pointer-events:none;white-space:nowrap}
+.ab-wave{position:absolute;left:85px;top:34px;width:285px;height:12px;z-index:8;background:radial-gradient(circle at 6px 0,transparent 4px,#7bf 5px 7px,transparent 8px) 0 0/12px 12px repeat-x}
+.afr {
+    position: relative !important;
+    top: 60px !important;
+    transform: scale(0.75) !important;
+    transform-origin: top center;
+}
+.vtext{position:absolute;top:-80px;height:900px;writing-mode:vertical-rl;font:12px Comfortaa;letter-spacing:2px;white-space:nowrap;overflow:hidden;opacity:.85}
+/* generic plaid box with white inner panel */
+.abx{position:absolute;padding:14px;border:3px solid #111;border-radius:12px;background:repeating-linear-gradient(45deg,#555 0 3px,#222 3px 6px);box-shadow:0 0 0 3px #000000,0 0 0 5px #444}
+.abi{width:100%;height:100%;background:#fff;border:2px dashed #666;overflow:hidden;position:relative}
+.abs{overflow:auto}
+.abs::-webkit-scrollbar{width:14px;height:14px}
+.abs::-webkit-scrollbar-track{background:#ddd;border:1px solid #666}
+.abs::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#fff,#888);border:1px solid #333;border-radius:3px}
+.abs{scrollbar-color:#888 #ddd}
+.abx.big{border-top-right-radius:190px}
+.abx.big .abi{border-top-right-radius:175px}
+.ab-txt{padding:8px 12px;font-size:12.5px;line-height:1.35}
+.ab-txt {
+    color: #000000;
+}
+.ab-info {
+    color: #000000;
+}
+.ab-hdr{background:#000 repeating-linear-gradient(90deg,#000 0 6px,#000000 6px 8px);color:#fff;font:700 14px Comfortaa;padding:5px 8px;margin:-2px -2px 8px;letter-spacing:2px;white-space:nowrap;overflow:hidden}
+.ab-bars{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:6px 0}
+.ab-bars img{width:100%;height:18px;object-fit:fill}
+.ab-photos{display:flex;gap:6px;margin-top:6px}
+.ab-photos img{height:140px;width:auto}
+.name{position:absolute;z-index:6;font:700 46px "UnifrakturCook",serif;color:#000;-webkit-text-stroke:2px #fff;paint-order:stroke fill;white-space:nowrap}
+.ab-info{text-align:center;padding:6px 4px;font:700 19px "UnifrakturCook",serif;line-height:1.05}
+.pill{display:inline-block;padding:0 9px;margin:2px;border:2px solid #333;border-radius:10px;font:700 10px Arial;color:#fff;background:linear-gradient(#cde,#58a)}
+.pill.g{background:linear-gradient(#eee,#999);color:#333}
+.handles{position:absolute;left:0;right:0;bottom:0;background:#111;color:#fff;padding:6px;font-size:12px;line-height:1.9}
+.handles a{color:#fff1f1}
+.hs{display:flex;gap:10px;height:100%;padding:8px;overflow-x:auto;overflow-y:hidden;align-items:stretch}
+.hs.cards>div{flex:0 0 190px;border:2px dashed #000000;padding:4px 6px;background:#000000;overflow:auto;font-size:12px}
+.hs.cards h3{margin:0;font:700 21px "UnifrakturCook",serif;line-height:1}
+.chk{height:10px;margin:4px 0;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/10px 10px}
+.hs.gal img{height:100%;flex:0 0 auto;border:4px double #ffe100;padding:2px;background:#b07e00;filter:grayscale(1);transition:.4s}
+.hs.gal img:hover{filter:none}
+.about .back{position:absolute;left:0;top:800px;background:#000273;color:#000000;padding:4px 10px;text-decoration:none}
+@media(max-width:900px){.afr{height:auto;min-height:780px}}
+
+
+/* LEFT FIXED REPEATING FRAME */
+/* TOP FRAME */
+/* TOP FRAME IMAGE — bottom of screen */
+.top-frame {
+    position: fixed !important;
+    bottom: 0 !important;
+    top: auto !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 400px;
+    background-image: url("texture/download (16)-Photoroom.png");
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: auto 400px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+/* BOTTOM FRAME IMAGE — top of screen */
+.bottom-frame {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 400px;
+    background-image: url("texture/download (16)-Photoroom.png");
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: auto 400px;
+    transform: scaleY(-1);
+    z-index: 999;
+    pointer-events: none;
+}
+
+body.about::before {
+    content: "";
+    position: fixed;
+    left: -108px;
+    top: 1px;
+    width: 300px;
+    height: 100vh;
+    background-image:  url("texture/Заходи в мой тгк_ @tvoifailll и забирай файлы бесплатно!-Photoroom.png");
+    background-repeat: repeat-y;
+    background-position: left top;
+    background-size: 300px auto;
+    z-index: 20;
+    pointer-events: none;
+}
+body.about::after {
+    content: "";
+    position: fixed;
+    right: -110px;
+    top: 1px;
+    width: 300px;
+    height: 100vh;
+    background-image: url("texture/Заходи в мой тгк_ @tvoifailll и забирай файлы бесплатно!-Photoroom.png");
+    background-repeat: repeat-y;
+    background-position: left top;
+    background-size: 300px auto;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.fixed-sticker {
+    position: fixed;
+    height: auto;
+    z-index: 25;
+    pointer-events: none;
+}
+
+.your-image-class {
+    position: relative;
+    z-index: 30;
+}
+
+html {
+    background-image: url("texture/Golden Starry Night Tapestry.png");
+    background-repeat: repeat;
+    background-attachment: fixed;
+    background-size: 250px;
+    background-color: transparent;
+}
+
+body.about {
+    background: transparent;
+}
+.screen-image {
+    position: fixed;
+    top: -5px;
+    left: 1px;
+
+    width: 130px;
+    height: 130px;
+
+    background-image: url("../NEOCIT~2/texture/AMAZON~1.PNG");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    z-index: 999;
+    pointer-events: none;
+
+   animation: soft-float 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-1 {
+    position: fixed;
+    top: -5px;
+    left: 1380px;
+
+    width: 130px;
+    height: 130px;
+
+    background-image: url("../NEOCIT~2/texture/AMAZON~1.PNG");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    z-index: 999;
+    pointer-events: none;
+
+   animation: soft-float 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-1 {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05, 0.95);
+    }
+}
+
+
+.screen-image-2 {
+    position: fixed;
+    top: 400px;
+    left: 1px;
+
+    width: 420px;
+    height: 420px;
+
+    background-image: url("texture/Self Care To-Dos Based On Your Moon and Sun Sign - Society19-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    z-index: 999;
+    pointer-events: none;
+
+    animation: soft-float-2 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-2 {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05, 0.95);
+    }
+}
+
+.screen-image-3 {
+    position: fixed;
+    top: 470px;
+    left: 240px;
+
+    width: 520px;
+    height: 520px;
+
+    background-image: url("texture/1220.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    z-index: 998;
+    pointer-events: none;
+
+    animation: soft-float-3 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-3 {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-4 {
+    position: fixed;
+    top: 380px;
+    left: 5px;
+
+    width: 420px;
+    height: 420px;
+
+    background-image: url("texture/What The Great Conjunction Tells Us About The New Year-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    z-index: 997;
+    pointer-events: none;
+
+    animation: soft-float-3 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-4 {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-5 {
+    position: fixed;
+    top: 420px;
+    left: 1060px;
+
+    width: 400px;
+    height: 400px;
+
+    background-image:url("texture/Self Care To-Dos Based On Your Moon and Sun Sign - Society19-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 997;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-5 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-6 {
+    position: fixed;
+    top: 500px;
+    left: 1250px;
+
+    width: 250px;
+    height: 250px;
+
+    background-image:url("texture/Download premium vector of Golden flower ornament vector set by Adjima about golden outline flower, green gold flower outline vector, watercolor flower, flower, and blue gold flower 1211912-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 999;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-6 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-7 {
+    position: fixed;
+    top: 500px;
+    left: 300px;
+
+    width: 250px;
+    height: 250px;
+
+    background-image: url("c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\stickers\\Elegant Traditional Chinese Cloud Smoke Pattern with Moon Shape Clipart-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 996;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-7 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-8 {
+    position: fixed;
+    top: -60px;
+    left: 1140px;
+
+    width: 300px;
+    height: 300px;
+
+    background-image: url("texture/download (14)-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 999;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-8 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-11 {
+    position: fixed;
+    top: -60px;
+    left: 50px;
+
+    width: 370px;
+    height: 370px;
+
+    background-image: url("texture/download (14)-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 997;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-11 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-9 {
+    position: fixed;
+    top: 590px;
+    left: 1150px;
+
+    width: 150px;
+    height: 150px;
+
+    background-image: url("c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\stickers\\download (4)-Photoroom (1).png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 997;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-9 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+.screen-image-10 {
+    position: fixed;
+    top: 100px;
+    left: 1300px;
+
+    width: 250px;
+    height: 250px;
+
+    background-image: url("texture/download (15)-Photoroom.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    transform: scaleX(1);
+    z-index: 997;
+    pointer-events: none;
+
+    animation: soft-float-4 3.5s ease-in-out infinite;
+}
+
+@keyframes soft-float-10 {
+    0%, 100% {
+        transform: scaleX(1) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: scaleX(1) translateY(-10px) scale(1.05, 0.95);
+    }
+}
+
+div.song {
+    position: absolute;
+    top: 200px;
+    left: 10%;
+    transform: translateX(190%);
+    z-index: 999999;
+}
+
+body.about,
+body.about * {
+    cursor: url("stickers/pixel-art-eye-photoroom%20(1).cur") 0 0, auto !important;
+}
+body.about a,
+body.about button {
+    cursor: url("stickers/photoroom%20(1).cur") 0 0, pointer !important;
+}
+
+/* ===== MOVE BOTTOM STICKERS TO SCREEN BOTTOM ===== */
+
+/* bottom stickers — stick to screen edge */
+.screen-image-2,
+.screen-image-3,
+.screen-image-4,
+.screen-image-5,
+.screen-image-6,
+.screen-image-7,
+.screen-image-9 {
+    position: fixed !important;
+    top: auto !important;
+    bottom: -55px !important;
+    z-index: 1000 !important;
+}
+
+body.about .screen-image-3 {
+    position: fixed !important;
+    top: auto !important;
+    bottom: -220px !important;
+    left: 300px !important;
+    z-index: 999 !important;
+    pointer-events: none;
+    animation: soft-float-3 3.5s ease-in-out infinite !important;
+}
+
+@keyframes soft-float-3 {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+.afr {
+    position: relative !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    top: 100px !important;
+}
+

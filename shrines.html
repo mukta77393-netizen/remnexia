@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+
+<style>
+@font-face {
+  font-family: emoji;
+  src: url("https://dl.dropbox.com/s/miph32gnut3atwk/bmstamp.TTF");
+}
+
+#glenplayer02 {
+  position:fixed;
+  bottom:0;
+  margin-bottom:40px;
+  left:0;
+  margin-left:20px;
+  display:flex;
+  z-index:999;
+}
+
+#glenplayer02 a {
+  text-decoration:none;
+}
+
+#glenplayer02 > div {
+  align-self:center;
+  -webkit-align-self:center;
+}
+
+.music-controls {
+  user-select:none;
+  -webkit-user-select:none;
+  width:20px;
+  color:#044d10;
+  font-family:emoji;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.playy, .pausee {
+  color:#073d0f;
+  animation:floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {transform:translateY(0);}
+  50% {transform:translateY(7px);}
+  100% {transform:translateY(0);}
+}
+
+.pausee {
+  display:none;
+}
+
+.sonata {
+  margin-left:10px;
+  width:250px;
+  font-size:20px;
+  font-family:'Cormorant Garamond',serif;
+  color:#86b332;
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</style>
+
+<style>
+/* custom cursor - my stuff page */
+body.mystuff,
+body.mystuff * {
+    cursor: url("stickers/blue-and-white-app-icons-photoroom.cur") 0 0, auto !important;
+}
+
+body.mystuff a,
+body.mystuff button {
+    cursor: url("stickers/download-2-photoroom.cur") 0 0, pointer !important;
+}
+.shrine-image {
+    position: fixed;
+    width: 200px;
+    height: auto;
+    top: 110px;
+    right: 350px;
+    z-index: 99999;
+    object-fit: contain;
+}
+</style>
+<audio id="bgMusic" autoplay loop>
+  <source src="music/LAST%20GAME.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+
+  music.play().catch(() => {
+    document.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+</script>
+<style>
+  #musicPlayer {
+  position:fixed !important;
+  bottom:100px !important;
+  left:100px !important;
+  right:200px !important;
+  top:auto !important;
+  z-index:9999 !important;
+}
+
+#musicBtn {
+  background:none;
+  border:none;
+  color:#7232B3;
+  font-size:25px;
+  cursor:pointer;
+  animation:floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(7px);}
+}
+/* ===== PAGE: grey/white gingham background. Page itself never scrolls ===== */
+html,body{
+  margin:0;
+  height:100%;
+  overflow:hidden;
+  font-family:'Fredoka','Comic Sans MS',sans-serif;
+  color:#111;
+}
+
+body{
+  background: url("stickers/862294.jpg") center center / cover fixed no-repeat;
+}
+/* ===== SITE CONTAINER: fixed size, never moves ===== */
+.site{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(930px,96vw);
+  height:min(530px,92vh);
+  box-sizing:border-box;
+
+background: url("stickers/download (2).jpg") center center / cover no-repeat;
+  border:3px solid #111;
+  outline:2px dotted #111;
+  outline-offset:-9px;
+  box-shadow:
+  0 12px 35px rgba(0,0,0,.66),
+  0 0 65px rgba(0,0,0,.77);
+  padding:14px 14px 10px;
+}
+
+/* ===== METALLIC CURVED FRAME ===== */
+.frame{
+  position:absolute;inset:14px 12px 10px 14px;
+  border-radius:150px 26px 230px 26px;padding:9px;box-sizing:border-box;
+  background:linear-gradient(135deg,#5f0303 0%,#014d36 18%,#584747 35%,#9b3c08 55%,#fff 75%,#023e1d 100%);
+  box-shadow:0 0 0 1px #333,inset 0 0 3px #000,2px 3px 4px rgba(0,0,0,.35);
+}
+.inner{
+  height:100%;
+  border-radius:142px 20px 222px 20px;
+  overflow: visible;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+
+  background:url("stickers/862299.jpg") center center / cover no-repeat;
+
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 3px #666,
+    inset 4px 5px 10px rgba(0,0,0,.25);
+}
+/* ===== HEADER (stays fixed; only .scroller moves) ===== */
+header {
+  flex: none;
+  text-align: right;
+  padding: 8px 26px 4px 0;
+}
+
+h1 {
+  visibility: hidden;
+  margin: 0 0 10px;
+}
+nav{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;
+  font-size:22px;
+  padding-right:2px;
+  letter-spacing:1.2px;
+}
+
+nav a{
+  color:#ffdf83;
+  text-decoration:none;
+
+  background:linear-gradient(
+    180deg,
+    #fff4c2 0%,
+    #e8c46c 35%,
+    #a87527 65%,
+    #ffe5a0 100%
+  );
+
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  -webkit-text-stroke:.3px rgba(100,55,10,.7);
+
+  text-shadow:
+    1px 2px 2px rgba(0,0,0,.45),
+    0 0 5px rgba(255,215,130,.25);
+
+  transition:filter .3s ease;
+}
+
+nav a:hover{
+  filter:brightness(1.3);
+}
+
+nav a.on{
+  background:linear-gradient(
+    180deg,
+    #f5caca,
+    #cf0000,
+    #601515
+  );
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-style:italic;
+  pointer-events:none;
+}
+
+nav i{
+  font-family:'Cormorant Garamond',serif;
+  font-style:normal;
+  margin:0 5px;
+  font-size:16px;
+  color:#d5ad68;
+  text-shadow:1px 2px 3px rgba(0,0,0,.5);
+}
+/* ===== SCROLLING AREA ===== */
+.scroller{
+  flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding:14px 46px 70px 58px;
+}
+.scroller::-webkit-scrollbar{display:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 20px}
+/* ===== REUSABLE FRAME ("card") — every picture gets this ===== */
+.card{
+  position:relative;
+  aspect-ratio:172/172;
+  background:url("texture/_l_extra24_26_s512_extra24_26_0.png") center center / cover no-repeat;
+  padding:13px;
+  box-sizing:border-box;
+  cursor:pointer;
+  box-shadow:1px 1px 0 rgba(0,0,0,.3);
+}
+.card .pic{width:100%;height:100%;overflow:hidden;background:#cdd5e0;border:1px solid #111}
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+
+  filter:grayscale(.9) sepia(.25) hue-rotate(185deg)
+         saturate(1.8) contrast(1.05) brightness(1.08);
+
+  transform:scale(1);
+  transition:
+    filter .45s ease,
+    transform .55s cubic-bezier(.22,.8,.25,1);
+
+  will-change:filter, transform;
+}
+
+.card:hover img{
+  filter:none;
+  transform:scale(1.07);
+}
+.card .cap{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);max-width:94%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px;
+  text-decoration:underline;text-decoration-thickness:2px;
+  background:linear-gradient(transparent 45%,rgba(255,255,255,.85) 45%);padding:0 3px}
+.empty{grid-column:1/-1;text-align:center;font-weight:700;padding:40px 0}
+/* ===== PREVIEW POPUP ===== */
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:rgba(20,22,30,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.show{opacity:1;pointer-events:auto}
+.win{background:#fff;border:3px solid #111;outline:2px dotted #111;outline-offset:-8px;padding:10px;
+  box-shadow:5px 5px 0 rgba(0,0,0,.4);transform:scale(.85);transition:transform .3s cubic-bezier(.2,.9,.3,1.2);max-width:76vw}
+.ov.show .win{transform:scale(1)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;
+  background:repeating-linear-gradient(0deg,#ddd 0 2px,#fff 2px 4px);border:1px solid #111;padding:2px 6px;margin-bottom:8px;gap:10px}
+.bar button{font:700 14px 'Fredoka';background:#fff;border:2px solid #111;cursor:pointer;padding:0 8px}
+.bar button:hover{background:#111;color:#fff}
+.win img{display:block;max-width:100%;max-height:62vh;margin:auto;border:1px solid #111}
+/* ===== INLINE EDITING (only when edit mode is on) ===== */
+.bar button{font:700 14px 'Fredoka';background:#fff;border:2px solid #111;cursor:pointer;padding:0 8px}
+.tools{display:none;position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:2;gap:3px}
+.editing .tools{display:flex}
+.tools button{font:700 12px 'Fredoka';background:#fff;border:1.5px solid #111;border-radius:4px;cursor:pointer;padding:0 5px;line-height:18px}
+.tools button:hover{background:#111;color:#fff}
+.editing .card[draggable=true]{cursor:grab}
+.editing .card.dragging{opacity:.4}
+.editing .cap[contenteditable]{background:#fffbe0;outline:1px dashed #111;cursor:text}
+.add{display:none;aspect-ratio:172/164;border:2px dashed #111;border-radius:4px;align-items:center;justify-content:center;
+  font:700 40px 'Fredoka';cursor:pointer;background:rgba(255,255,255,.6)}
+.add:hover{background:#fff}
+.editing .add{display:flex}
+.editing .scroller{outline:2px dashed rgba(0,0,0,.25);outline-offset:-6px}
+/* ===== SMALL SCREENS ===== */
+@media(max-width:720px){
+  .site{padding:8px}
+  .frame{inset:8px;border-radius:70px 16px 110px 16px;padding:6px}
+  .inner{border-radius:64px 12px 104px 12px}
+  h1{font-size:30px;margin-bottom:6px}
+  header{padding-right:14px}nav{font-size:12px}nav i{margin:0 2px}
+  .scroller{padding:10px 16px 60px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:18px 14px}
+}
+</style>
+</head>
+<body>
+  <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (14)-Photoroom.png" style="position:fixed; top:245px; left:70px; width:390px; height:auto; z-index:9999;">
+    <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (12)-Photoroom.png" style="position:fixed; top:245px; left:1170px; width:450px; height:auto; z-index:9999;">
+      <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Matagi-Photoroom.png" style="position:fixed; top:25px; left:1150px; width:150px; height:auto; z-index:9999;">
+        <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (8)-Photoroom.png" style="position:fixed; top:245px; left:70px; width:390px; height:auto; z-index:99;">
+          <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (15)-Photoroom.png" style="position:fixed; top:-15px; left:40px; width:190px; height:auto; z-index:9999;">
+                    <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\Luka Urushibara-Photoroom.png" style="position:fixed; top:505px; left:20px; width:190px; height:auto; z-index:9;">
+                              <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (10)-Photoroom.png" style="position:fixed; top:5px; left:110px; width:220px; height:auto; z-index:9;">
+                                        <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\download (11)-Photoroom.png" style="position:fixed; top:-15px; left:1070px; width:190px; height:auto; z-index:9;">
+                                                  <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\ʜᴇᴀʀᴛ ᴘғᴘ ᴍᴀsᴋ-Photoroom.png" style="position:fixed; top:235px; left:40px; width:140px; height:auto; z-index:9999;">
+                                                   <img src="c:\Users\Lenovo\Downloads\neocities-site (1)\stickers\⋆⑅˚₊ mayuri-Photoroom.png" style="position:fixed; top:3px; left:340px; width:100px; height:auto; z-index:9999;">
+<div class="site">
+  <div class="frame"><div class="inner">
+    <header>
+      <h1>SHRINES</h1>
+      <nav><a href="index.html">home</a><i>⁘</i><a href="about.html">about</a><i>⁘</i><a href="blog.html">blog</a><i>⁘</i><a class="on" href="shrines.html">photos</a><i>⁘</i><a href="mystuff.html">my stuff</a><i>⁘</i></nav>
+    </header>
+    <div class="scroller"><div class="grid" id="grid"></div></div>
+  </div></div>
+</div>
+
+<img src="stickers/Photo Gear Glitch Logo.png" class="shrine-image">
+
+<!-- Preview popup -->
+<div class="ov" id="pv"><div class="win">
+  <div class="bar"><span id="pvT"></span><button id="pvX" aria-label="close">X</button></div>
+  <img id="pvI" alt="">
+</div></div>
+
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="rep" accept="image/*" hidden>
+
+<script>
+  
+/* ============================================================
+   HOW IT WORKS
+   - Every picture is one object {id, title, src|blob}. The grid is
+     rebuilt from the list, and makeCard() is the ONE frame component.
+   - EDIT MODE (no visible button): press the E key, or open the page with #edit
+     at the end of the address. Then you can edit right on the gallery:
+       drop pictures anywhere / click the + frame -> add (as many as you like)
+       drag a frame, or use the arrows -> reorder     "swap" -> replace picture
+       x -> delete     click a caption -> rename. Press E again to leave edit mode.
+   - Uploads are saved in your browser (IndexedDB), so they survive reloads.
+   - PERMANENT_IMAGES below shows for EVERY visitor once uploaded to Neocities:
+       put files in an "images" folder, then list them like:
+       {src:'images/cat.jpg', title:'my cat'}
+   ============================================================ */
+const PERMANENT_IMAGES = [
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\_1160332.jpg', title:'photo 1'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\PSX_20260612_032046.jpg', title:'photo 2'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\P1150326.jpg', title:'photo 3'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\P1120091.JPG', title:'photo 4'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\20261224_225004.jpg', title:'photo 5'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\_1120610.JPG', title:'photo 6'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\P1150363.JPG', title:'photo 7'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\1070500.jpg', title:'photo 8'},
+    {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\P1120641.jpg', title:'photo 9'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\20261224_225707.jpg', title:'photo 10'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\_1160309.JPG', title:'photo 11'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\1070483.jpg', title:'photo 12'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\PSX_20260612_032046.jpg', title:'photo 13'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\1070483.jpg', title:'photo 14'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\PSX_20260617_042039.jpg', title:'photo 15'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\_1100342.jpg', title:'photo 16'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\P1150363.JPG', title:'photo 17'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\PSX_20260617_042039.jpg', title:'photo 18'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\_1120110.jpg', title:'photo 19'},
+  {src:'c:\\Users\\Lenovo\\Downloads\\neocities-site (1)\\images\\_1120491.jpg', title:'photo 20'},
+
+];
+
+const $ = id => document.getElementById(id);
+let items = [];            // uploaded / sample pictures (editable)
+const urls = new Map();    // blob -> object URL cache
+
+/* ---------- storage (IndexedDB, one record) ---------- */
+const dbReq = indexedDB.open('shrines-gallery', 1);
+dbReq.onupgradeneeded = () => dbReq.result.createObjectStore('kv');
+const dbReady = new Promise(r => { dbReq.onsuccess = () => r(dbReq.result); dbReq.onerror = () => r(null); });
+async function dbGet(){ const db = await dbReady; if(!db) return null;
+  return new Promise(r => { const q = db.transaction('kv').objectStore('kv').get('items'); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); }
+async function dbSave(){ const db = await dbReady; if(!db) return;
+  try{ db.transaction('kv','readwrite').objectStore('kv').put(items,'items'); }catch(e){} }
+
+/* ---------- sample pictures so the site isn't empty at first ---------- */
+function sample(i,title){
+  const h = i*47+200;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'>
+  <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h},80%,60%)'/><stop offset='1' stop-color='hsl(${h+70},85%,35%)'/></linearGradient></defs>
+  <rect width='400' height='400' fill='url(#g)'/><circle cx='${120+i*25}' cy='150' r='90' fill='hsl(${h+150},90%,70%)'/>
+  <rect x='60' y='260' width='280' height='90' rx='20' fill='hsl(${h+30},90%,85%)' opacity='.85'/>
+  <text x='200' y='325' font-size='48' text-anchor='middle' font-family='Arial' font-weight='bold' fill='#222'>${i+1}</text></svg>`;
+  return {id:'s'+i, title, src:'data:image/svg+xml,'+encodeURIComponent(svg)};
+}
+const SAMPLE_TITLES = ['lamento','Ninjago','sweet pool (wip)','sly blue','slyzuki','morphine mini blog','virus and trip','aoba seragaki'];
+
+const srcOf = it => it.blob ? (urls.get(it.blob) || (urls.set(it.blob, URL.createObjectURL(it.blob)), urls.get(it.blob))) : it.src;
+const allItems = () => [...PERMANENT_IMAGES.map((p,i)=>({id:'p'+i,...p,perm:true})), ...items];
+
+/* ---------- THE reusable frame component ---------- */
+let editing = false;
+function makeCard(it, onClick){
+  const c = document.createElement('div'); c.className = 'card';
+  const pic = document.createElement('div'); pic.className = 'pic';
+  const img = document.createElement('img'); img.src = srcOf(it); img.alt = it.title || ''; img.loading = 'lazy'; img.draggable = false;
+  const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = it.title || '';
+  pic.appendChild(img); c.append(pic, cap); c.onclick = onClick;
+  const i = items.indexOf(it);
+  if(editing && i > -1){                       // editing tools only for uploaded pictures
+    const t = document.createElement('div'); t.className = 'tools';
+    const mk = (txt, tip, fn, dis) => { const b = document.createElement('button'); b.textContent = txt; b.title = tip; b.disabled = !!dis;
+      b.onclick = e => { e.stopPropagation(); fn(); }; return b; };
+    t.append(mk('◀','move earlier',() => move(i,i-1), i===0), mk('▶','move later',() => move(i,i+1), i===items.length-1),
+             mk('swap','replace picture',() => { repTarget = it; $('rep').click(); }), mk('x','delete',() => { items.splice(i,1); commit(); }));
+    c.appendChild(t);
+    cap.contentEditable = 'plaintext-only'; cap.spellcheck = false;
+    cap.onclick = e => e.stopPropagation();
+    cap.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); cap.blur(); } };
+    cap.onblur = () => { it.title = cap.textContent.trim(); img.alt = it.title; dbSave(); };
+    c.draggable = true;
+    c.ondragstart = e => { dragIdx = i; c.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain','x'); };
+    c.ondragend = () => { dragIdx = -1; c.classList.remove('dragging'); };
+    c.ondragover = e => { if(dragIdx > -1){ e.preventDefault(); } };
+    c.ondrop = e => { if(dragIdx > -1){ e.preventDefault(); e.stopPropagation(); move(dragIdx, i); dragIdx = -1; } };
+  }
+  return c;
+}
+let dragIdx = -1, repTarget = null;
+function move(from, to){ if(to < 0 || to >= items.length || from === to) return; items.splice(to, 0, items.splice(from,1)[0]); commit(); }
+function commit(){ dbSave(); render(); }
+function render(){
+  document.body.classList.toggle('editing', editing);
+  const g = $('grid'); g.innerHTML = ''; const all = allItems();
+  all.forEach(it => g.appendChild(makeCard(it, () => openPreview(it))));
+  if(editing){                                  // the "+" frame: just another slot at the end
+    const a = document.createElement('div'); a.className = 'add'; a.textContent = '+'; a.title = 'add pictures';
+    a.onclick = () => $('file').click(); g.appendChild(a);
+  }
+  if(!all.length && !editing) g.innerHTML = '<div class="empty">no pictures yet</div>';
+}
+
+/* ---------- preview popup ---------- */
+function openPreview(it){ $('pvI').src = srcOf(it); $('pvT').textContent = it.title || ''; $('pv').classList.add('show'); }
+const closePreview = () => $('pv').classList.remove('show');
+$('pvX').onclick = closePreview;
+$('pv').onclick = e => { if(e.target === $('pv')) closePreview(); };
+
+/* ---------- adding / replacing pictures (edit mode) ---------- */
+function addFiles(files){
+  [...files].filter(f => f.type.startsWith('image/')).forEach(f =>
+    items.push({id:'u'+Date.now()+Math.random().toString(36).slice(2), title:f.name.replace(/\.[^.]+$/,''), blob:f}));
+  commit();
+}
+$('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('rep').onchange = e => {
+  const f = e.target.files[0];
+  if(f && repTarget){ repTarget.blob = f; delete repTarget.src; commit(); }
+  e.target.value = ''; repTarget = null;
+};
+const sc = document.querySelector('.scroller');
+sc.addEventListener('dragover', e => e.preventDefault());
+sc.addEventListener('drop', e => { e.preventDefault(); if(editing && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+/* ---------- edit mode toggle: E key or #edit in the address ---------- */
+function setEditing(v){ editing = v; render(); }
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closePreview();
+  else if((e.key === 'e' || e.key === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.isContentEditable) setEditing(!editing);
+});
+window.addEventListener('hashchange', () => setEditing(location.hash === '#edit'));
+
+/* ---------- start ---------- */
+(async () => {
+  const saved = await dbGet();
+  items = saved || SAMPLE_TITLES.map((t,i) => sample(i,t));
+  if(!saved) dbSave();
+  editing = location.hash === '#edit';
+  render();
+})();
+
+</script>
+</body>
+<div id="glenplayer02">
+
+  <div class="music-controls" onclick="songstart();">
+    <div class="playy">T</div>
+    <div class="pausee">Z</div>
+  </div>
+
+  <div class="sonata">
+    <marquee>LAST GAME — ZWEI</marquee>
+  </div>
+
+  <div class="labeltext"></div>
+
+</div>
+
+<audio id="tune" src="music/LAST%20GAME.mp3" preload="auto"></audio>
+
+</html>
+
