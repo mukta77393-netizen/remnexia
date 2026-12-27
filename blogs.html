@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="blogpage"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blog</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="blog.css"></head>
+<body class="blog">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Optional fonts. If they fail to load, the Georgia fallbacks are used. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="mystuff.css">
+</head>
+
+<style>
+@font-face {
+font-family: 'basiic';
+ src: url('https://file.garden/Zztv0a9yEhr5pmEq/basiic.ttf') format("truetype");
+ }
+</style> 
+
+ <div id="musicplayer">
+        
+             <table class="controls">
+            <tr>
+                <td>
+                    <div class="prev-track" onclick="prevTrack()"><img class="ctrlimg" src='https://file.garden/Zztv0a9yEhr5pmEq/back.png'></div>
+                </td>
+                <td>
+                    <div class="playpause-track" onclick="playpauseTrack()" ><img class="ctrlimg" src='https://file.garden/Zztv0a9yEhr5pmEq/play.png'></div>
+                </td>
+                <td>
+                    <div class="next-track" onclick="nextTrack()"><img class="ctrlimg" src='https://file.garden/Zztv0a9yEhr5pmEq/next.png'></div>
+                </td>
+            </tr>
+        </table>
+        
+ <div>
+            <marquee scrollamount="8" class="songtitle"></marquee>
+        </div>
+        <div class="seeking">
+            <div class="current-time">00:00</div>
+ 
+            <input type="range" min="1" max="100" value="0" class="seek_slider" onchange="seekTo()">
+ 
+            <div class="total-duration">0:00</div>
+        </div>
+ <div class="slider_container">
+ 
+      <i class="fa fa-volume-down"></i>
+     <input type="range" min="0" max="100" value="50" class="volume_slider" oninput="setVolume()">
+      <i class="fa fa-volume-up"></i>
+    </div>
+    
+        <audio id="music" src=""></audio> 
+    </div>
+  <!-- player by adilene.net-->  
+    <script>
+        // initiate variables
+        let track_name = document.querySelector(".songtitle");
+ 
+        let playpause_btn = document.querySelector(".playpause-track");
+        let next_btn = document.querySelector(".next-track");
+        let prev_btn = document.querySelector(".prev-track");
+ 
+        let seek_slider = document.querySelector(".seek_slider");
+        let curr_time = document.querySelector(".current-time");
+        let total_duration = document.querySelector(".total-duration");
+ let volume_slider = document.querySelector(".volume_slider");
+        let track_index = 0;
+        let isPlaying = false;
+        let updateTimer;
+        
+        // create new audio element
+        let curr_track = document.getElementById("music");
+        
+        //
+        // DEFINE YOUR SONGS HERE!!!!!
+        // MORE THAN FOUR SONGS CAN BE ADDED!!
+        // JUST ADD ANOTHER BRACKET WITH NAME AND PATH
+        // CATBOX.MOE IS RECOMMENDED FOR UPLOADING MP3 FILES
+         let track_list = [
+          {
+                name:"back on my feet - BOOM BOOM SATELLITES",
+                path:"music/\1214(4).MP3"
+            },
+            
+            {name:"HELLBLAU - GOATBED ",
+                path:"music/\1214(3).MP3"
+              
+            },
+          
+             { name:"Dive for You - BOOM BOOM SATELLITES",
+                path:"music/\1214(2).MP3", 
+               
+            },
+        ];
+        //
+        //
+        //
+        //
+        // the default volume of the song feel free to change
+          vid = document.getElementById("music");
+                              vid.volume = 0.1; 
+                              
+           function setVolume() {
+            // Set the volume according to the
+            // percentage of the volume slider set
+           
+            curr_track.volume = volume_slider.value / 100;
+          }
+          
+                              
+        function loadTrack(track_index) {
+            clearInterval(updateTimer);
+            resetValues();
+ 
+            // load a new track
+            curr_track.src = track_list[track_index].path;
+            curr_track.load();
+            
+            // update details of the track
+            track_name.textContent = "playing " + (track_index + 1) + " of " + track_list.length + ": " + track_list[track_index].name;
+ 
+            // set an interval of 1000 milliseconds for updating the seek slider
+            updateTimer = setInterval(seekUpdate, 1000);
+            
+            // move to the next track if the current one finishes playing 
+            curr_track.addEventListener("ended", nextTrack);
+        }
+ 
+        // reset values
+        function resetValues() {
+            curr_time.textContent = "0:00";
+            total_duration.textContent = "0:00";
+            seek_slider.value = 0;
+        }
+ 
+        // checks if song is playing
+        function playpauseTrack() {
+            if (!isPlaying) playTrack();
+            else pauseTrack();
+        }
+ 
+        // plays track when play button is pressed
+        function playTrack() {
+            curr_track.play();
+            isPlaying = true;
+            
+            // replace icon with the pause icon
+                playpause_btn.innerHTML = "<img class='ctrlimg'  src='https://file.garden/Zztv0a9yEhr5pmEq/pause.png'></img>";
+        }
+ 
+        // pauses track when pause button is pressed
+        function pauseTrack() {
+            curr_track.pause();
+            isPlaying = false;
+            
+            // replace icon with the play icon
+            playpause_btn.innerHTML = "<img class='ctrlimg'  src='https://file.garden/Zztv0a9yEhr5pmEq/play.png'></img>";
+        }
+ 
+ 
+        // moves to the next track
+        function nextTrack() {
+            if (track_index < track_list.length - 1)
+                track_index += 1;
+            else track_index = 0;
+            loadTrack(track_index);
+            playTrack();
+        }
+ 
+        // moves to the previous track
+        function prevTrack() {
+            if (track_index > 0)
+                track_index -= 1;
+            else track_index = track_list.length;
+            loadTrack(track_index);
+            playTrack();
+        }
+ 
+        // seeker slider
+        function seekTo() {
+            seekto = curr_track.duration * (seek_slider.value / 100);
+            curr_track.currentTime = seekto;
+        }
+ 
+        function seekUpdate() {
+            let seekPosition = 0;
+            
+            // check if the current track duration is a legible number
+            if (!isNaN(curr_track.duration)) {
+                seekPosition = curr_track.currentTime * (100 / curr_track.duration);
+                seek_slider.value = seekPosition;
+                
+            // calculate the time left and the total duration
+            let currentMinutes = Math.floor(curr_track.currentTime / 60);
+            let currentSeconds = Math.floor(curr_track.currentTime - currentMinutes * 60);
+            let durationMinutes = Math.floor(curr_track.duration / 60);
+            let durationSeconds = Math.floor(curr_track.duration - durationMinutes * 60);
+                
+            // adding a zero to the single digit time values
+            if (currentSeconds < 10) { currentSeconds = "0" + currentSeconds; }
+            if (durationSeconds < 10) { durationSeconds = "0" + durationSeconds; }
+            if (currentMinutes < 10) { currentMinutes = currentMinutes; }
+            if (durationMinutes < 10) { durationMinutes = durationMinutes; }
+ 
+            curr_time.textContent = currentMinutes + ":" + currentSeconds;
+            total_duration.textContent = durationMinutes + ":" + durationSeconds;
+          }
+        }
+        
+        // load the first track in the tracklist
+        loadTrack(track_index);
+         </script>
+<div id="stage">
+ <div class="lacetop"></div>
+ <div class="book"></div>
+ <img src="texture/download (32)-Photoroom.png"   style="width: 2400px;         position: absolute;
+        left: -400px;
+        top: -80px; height: auto; max-width: none;">
+ <!-- LEFT PAGE -->
+ <div class="portrait"><img src="texture/anime-anime-character.gif" alt="portrait"></div>
+ <nav class="bnav">
+  <a href="index.html">home</a><a href="about.html">about</a><a href="blog.html">blog</a><a href="shrines.html">photos</a><a href="mystuff.html">my stuff</a>
+  <span class="user">☻ yugengrain</span><img class="warn" src="texture/download (10).jpg" alt=""></nav>
+ <div class="bar" style="left:155px;top:505px;width:498px">my blloogg</div>
+ <!-- Recently played card. Static sample now; add your last.fm name + API key in blog.js to make it live -->
+ <a class="lastfm" id="lastfm" href="https://www.last.fm/" target="_blank" rel="noopener">
+  <h4><b class="lf">last.fm</b> Recently Played</h4><ul id="tracks"></ul></a>
+ <!-- SPIRAL -->
+ <div class="spine" id="spine"></div>
+ <!-- RIGHT PAGE -->
+ <div class="bar tabs" id="tabs" style="left:888px;top:168px;width:624px"></div>
+ <div class="diary"><div class="dpanel"><div class="entries" id="entries">
+  <!-- ===== ENTRIES. Copy one <article> block for each new post. data-year makes the year tabs work. ===== -->
+  <article data-year="2026"><h3><span>U:</span> 12/25/26</h3><div class="txt">first diary entry everrr... 😭, 2026 is almost over and a whole new year is loading. let's see what kind of chaos 2027 brings. less brain lag and more interesting lore. see you in the next entry lol.<img src="images/_1100690.JPG"
+     alt="photo"
+     style="width:200px; height:auto;"></article>
+  <article data-year="2026"><h3><span>:)</span> 12/27/26</h3><div class="txt"><img src="images/1090372.jpg" alt="photo"
+     style=" width:200px; height:auto;"></article>
+
+ </div></div></div>
+ <!-- ===== FIXED STICKERS (they never move while the diary scrolls) - replace the files in images/ ===== -->
+ <div class="bubble">i think they're going to send me to the mental hospital soon<b>weeb</b></div>
+ <img class="fx" src="texture/0040rbf4-kagome_taisho.gif" style="left:960px;top:60px;width:100px" alt="">
+ <img class="fx" src="texture/w127072819.jpg" style="left:1070px;top:60px;width:100px" alt="">
+  <img class="fx" src="texture/003xecxt-kagome_taisho.gif" style="left:1185px;top:60px;width:100px" alt="">
+ <img class="fx" src="texture/aerisdies strifed_icons.gif" style="left:1295px;top:60px;width:100px" alt="">
+  <img class="fx" src="texture/0005z6fq--moogledaime.gif" style="left:1405px;top:60px;width:100px" alt="">
+
+</div>
+<script src="script.js"></script><script src="blog.js"></script></body></html>
+
+<!-- IMAGE 1 -->
+<img src="texture/download (22)-Photoroom.png" style="
+position:absolute;
+left:690px;
+top:100px;
+width:150px;
+height:auto;
+z-index:20;
+">
+
+<!-- IMAGE 2 -->
+<img src="texture/download (29)-Photoroom.png" style="
+position:absolute;
+left:690px;
+top:270px;
+width:150px;
+height:auto;
+z-index:20;
+">
+<img src="texture/download (29)-Photoroom.png" style="
+position:absolute;
+left:690px;
+top:385px;
+width:150px;
+height:auto;
+z-index:20;
+">
+<img src="texture/download (29)-Photoroom.png" style="
+position:absolute;
+left:690px;
+top:500px;
+width:150px;
+height:auto;
+z-index:20;
+">
+<img src="texture/download (29)-Photoroom.png" style="
+position:absolute;
+left:690px;
+top:620px;
+width:150px;
+height:auto;
+z-index:20;
+">
+
+<img src="texture/download (31)-Photoroom.png" style="position:fixed;top:80px;left:1150px;width:500px;z-index:999;">
+<img src="texture/CrownScaler_download_6_-Photoroom.png" style="position:fixed;top:515px;left:1080px;width:260px;z-index:999;">
+<img src="texture/1222 (4).png" style="position:fixed;top:441px;left:10px;width:300px;z-index:999;">
+<img src="texture/download (26)-Photoroom.png" style="position:fixed;top:270px;left:50px;width:180px;z-index:999;">
+<img src="texture/CrownScaler_jibanyan_1_-Photoroom.png" style="position:fixed;top:568px;left:1260px;width:200px;z-index:999;">
+
+<img src="texture/CrownScaler_download_23_-Photoroom_1_2.png" style="position:absolute;top:-50px;left:1060px;width:150px;z-index:999;">
+<img src="texture/CrownScaler_download_25_-Photoroom.png" style="position:absolute;top:50px;left:300px;width:100px;z-index:999;">
+<img src="texture/CrownScaler_Jibanyan-Photoroom.png" style="position:absolute;top:640px;left:250px;width:180px;z-index:999;">
+<img src="ANIME gif/397.gif" style="position:absolute;top:395px;left:670px;width:30px;z-index:999;">
+<img src="ANIME gif/399.gif" style="position:absolute;top:160px;left:500px;width:30px;z-index:999;">
+<img src="stickers/Pixel 8Bit Sticker by josuegrotesco.gif" style="position:absolute;top:160px;left:180px;width:70px;z-index:999;">
